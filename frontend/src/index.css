@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+  }
+  body {
+    @apply bg-gray-50 dark:bg-gray-900 transition-colors duration-200;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-lg hover:opacity-90 transition font-semibold;
+  }
+}
+
+:root {
+  --primary-color: #6366f1;
+}
+
+input:focus, textarea:focus, select:focus {
+  --tw-ring-color: var(--primary-color);
+}
+
+* {
+  @apply transition-colors duration-200;
+}
+
+.dark .bg-white {
+  background-color: rgb(31 41 55);
+}
+
+.dark .border-gray-200 {
+  border-color: rgb(55 65 81);
+}
+
+.dark .text-gray-700 {
+  color: rgb(209 213 219);
+}
+
+.dark .text-gray-600 {
+  color: rgb(156 163 175);
+}
+
+.dark .shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+}
+
+.text-primary {
+  color: #6366f1;
+}
+
+.dark .text-primary {
+  color: #818cf8;
+}
+
+.bg-primary {
+  background-color: #6366f1;
+}
+
+.dark .bg-primary {
+  background-color: #4f46e5;
+}
+
+.bg-primary-dark {
+  background-color: #4f46e5;
+}
+
+.dark .bg-primary-dark {
+  background-color: #4338ca;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s ease-out;
+}
