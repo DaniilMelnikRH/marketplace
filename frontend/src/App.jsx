@@ -79,7 +79,7 @@ function App() {
               <div className="flex space-x-6">
                 <Link to="/create" className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition font-medium">
                 <div className="flex items-center gap-2">
-                  <Icon name="plus" className="w-4 h-4" /> Разместить объявление
+                  <Icon name="plus" className="w-5 h-5 text-gray-400" /> Разместить объявление
                 </div>
                 </Link>
               </div>
@@ -91,9 +91,9 @@ function App() {
                   aria-label="Переключить тему"
                 >
                   {darkMode ? (
-                    <span className="text-xl"><Icon name="sun" className="w-4 h-4" /></span>
+                    <span className="text-xl"><Icon name="sun" className="w-4 h-4 text-gray-400" /></span>
                   ) : (
-                    <span className="text-xl"><Icon name="moon" className="w-4 h-4" /></span>
+                    <span className="text-xl"><Icon name="moon" className="w-4 h-4 text-gray-400" /></span>
                   )}
                 </button>
                 

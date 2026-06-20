@@ -122,8 +122,12 @@ function EditListingPage({ user }) {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-3xl font-bold mb-6 dark:text-white">✏️ Редактирование объявления</h1>
-      
+        <h1 className="text-3xl font-bold mb-6 dark:text-white">
+            <div className="flex items-center gap-2">
+              <Icon name="pen" className="w-5 h-5 text-gray-400"></Icon>
+              Редактирование объявления
+          </div>
+        </h1>
       <form onSubmit={handleSubmit} className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 space-y-5">
         <div>
           <label className="block text-sm font-semibold mb-1 dark:text-white">Название *</label>
@@ -189,7 +193,12 @@ function EditListingPage({ user }) {
         </div>
         
         <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-4">
-          <label className="block text-sm font-semibold mb-2 dark:text-white">📸 Фотография товара</label>
+          <label className="block text-sm font-semibold mb-2 dark:text-white">
+            <div className="flex items-center gap-2">
+              <Icon name="photo" className="w-4 h-4 text-gray-400"></Icon>
+              Фотография товара *
+            </div>
+          </label>
           {formData.image_url && (
             <div className="mb-3">
               <img src={formData.image_url} alt="Preview" className="w-32 h-32 object-cover rounded-lg" />
@@ -197,14 +206,14 @@ function EditListingPage({ user }) {
             </div>
           )}
           <label className="cursor-pointer bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg">
-            {uploadingImage ? 'Загрузка...' : '📁 Выбрать файл'}
+            {uploadingImage ? 'Загрузка...' : 'Выбрать файл'}
             <input type="file" accept="image/*" onChange={handleImageUpload} disabled={uploadingImage} className="hidden" />
           </label>
         </div>
         
         <div className="flex gap-3">
           <button type="submit" disabled={loading} className="flex-1 bg-primary text-white py-2 rounded-lg">
-            {loading ? 'Сохранение...' : '💾 Сохранить изменения'}
+            {loading ? 'Сохранение...' : 'Сохранить изменения'}
           </button>
           <button type="button" onClick={() => navigate('/profile')} className="px-6 py-2 border rounded-lg">
             Отмена

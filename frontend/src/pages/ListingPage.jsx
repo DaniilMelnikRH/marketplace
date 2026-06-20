@@ -84,7 +84,7 @@ function ListingPage({ user, showToast }) {
           {listing.image_url ? (
             <img src={listing.image_url} alt={listing.title} className="w-full h-full object-cover" />
           ) : (
-            <span className="text-gray-400 dark:text-gray-500 text-6xl">📷</span>
+            <span className="text-gray-400 dark:text-gray-500 text-6xl"><Icon name="photo" className="w-5 h-5 text-gray-400"></Icon></span>
           )}
         </div>
         
@@ -121,7 +121,7 @@ function ListingPage({ user, showToast }) {
           
           {listing.quantity <= 10 && listing.quantity > 0 && (
             <div className="mb-4 text-sm text-red-600 dark:text-red-400 font-semibold">
-              <Icon name="exclamation" className="w-4 h-4" /> Осталось всего {listing.quantity} единиц!
+              Осталось всего {listing.quantity} единиц!
             </div>
           )}
           {listing.quantity === 0 && (
@@ -136,9 +136,9 @@ function ListingPage({ user, showToast }) {
           </div>
           
           <div className="mb-6">
-            <p className="text-sm text-gray-500 dark:text-gray-400"><Icon name="phone" className="w-4 h-4" /> Контакты продавца: {listing.seller_phone || 'Не указан'}</p>
-            <p className="text-sm text-gray-500 dark:text-gray-400"><Icon name="box" className="w-4 h-4" /> Доступно: {listing.quantity} шт.</p>
-            <p className="text-sm text-gray-500 dark:text-gray-400"><Icon name="eye" className="w-4 h-4" /> Просмотров: {listing.views}</p>
+            <div className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2"><Icon name="phone" className="w-3 h-3" /> Контакты продавца: {listing.seller_phone || 'Не указан'}</div>
+            <div className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2"><Icon name="box" className="w-3 h-3" /> Доступно: {listing.quantity} шт.</div>
+            <div className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-2"><Icon name="eye" className="w-3 h-3" /> Просмотров: {listing.views}</div>
           </div>
           
           {isOwner ? (

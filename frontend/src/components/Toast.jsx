@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Icon from './Icon';
 
 const Toast = ({ message, type = 'success', duration = 3000, onClose }) => {
   const [isVisible, setIsVisible] = useState(true);
@@ -22,17 +23,17 @@ const Toast = ({ message, type = 'success', duration = 3000, onClose }) => {
   };
 
   const icons = {
-    /*success: '✅',
-    error: '❌',
-    warning: '⚠️',
-    info: 'ℹ️'*/
+    success: <Icon name="check" className="w-5 h-5"></Icon>,
+    error: <Icon name="exclamationTriangle" className="w-5 h-5"></Icon>,
+    warning: <Icon name="exclamation" className="w-5 h-5"></Icon>,
+    info: <Icon name="info" className="w-5 h-5"></Icon>
   };
 
   return (
     <div className="fixed top-20 right-4 z-50 animate-slide-in-right">
       <div className={`${bgColors[type]} text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 min-w-[280px] max-w-md`}>
-        <span className="text-xl">{icons[type]}</span>
-        <span className="flex-1 text-sm">{message}</span>
+          <span className="text-xl">{icons[type]}</span>
+          <span className="flex-1 text-sm">{message}</span>
         <button
           onClick={() => {
             setIsVisible(false);
